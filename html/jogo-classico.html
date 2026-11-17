@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060913">
+    <meta name="description" content="Jogue o modo Clássico do Forca Arena.">
+    <title>Forca Arena | Clássico</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/modos_diferente.css">
+</head>
+<body class="pagina-jogo" data-modo="classico">
+    <noscript>Ative o JavaScript do navegador para jogar.</noscript>
+    <main class="jogo">
+        <header class="topo">
+            <div class="topo__marca">
+                <h1 class="topo__titulo">Forca Arena</h1>
+                <p id="modo-subtitulo" class="topo__subtitulo"></p>
+            </div>
+            <div class="topo__acoes">
+                <button id="btn-som" class="btn-icone" type="button" aria-pressed="true" aria-label="Efeitos sonoros" title="Ligar ou desligar o som">🔊</button>
+                <a href="modos.html" class="btn-link">← Modos</a>
+            </div>
+        </header>
+
+        <section class="placar" aria-label="Placar">
+            <div class="placar__item"><strong id="placar-1" class="placar__valor">0</strong><span id="placar-1-rotulo" class="placar__rotulo">Pontos</span></div>
+            <div class="placar__item"><strong id="placar-2" class="placar__valor">0</strong><span id="placar-2-rotulo" class="placar__rotulo">Palavras</span></div>
+            <div class="placar__item"><strong id="placar-3" class="placar__valor">0</strong><span id="placar-3-rotulo" class="placar__rotulo">Combo</span></div>
+            <div class="placar__item"><strong id="placar-4" class="placar__valor">0</strong><span id="placar-4-rotulo" class="placar__rotulo">Recorde</span></div>
+        </section>
+
+        <section class="ranking" aria-labelledby="ranking-title">
+            <div class="ranking__cabecalho">
+                <h2 id="ranking-title">🏆 Top 10 do Clássico</h2>
+                <span>Salvo neste navegador</span>
+            </div>
+            <p id="ranking-empty" class="ranking__vazio">Jogue uma partida para entrar no ranking.</p>
+            <ol id="ranking-list" class="ranking__lista"></ol>
+        </section>
+
+        <section id="hud" class="hud" aria-label="Cronômetro da partida">
+            <div class="hud__linha">
+                <strong id="hud-modo" class="hud__modo">Clássico</strong>
+                <span id="hud-rotulo" class="hud__rotulo">Tempo da palavra</span>
+                <span class="hud__tempo"><strong id="tempo-valor">30</strong><small>s</small></span>
+            </div>
+            <div class="hud__barra" role="progressbar" aria-label="Tempo restante">
+                <div id="tempo-barra" class="hud__preenchimento"></div>
+            </div>
+        </section>
+
+        <section class="jogo__painel">
+            <div class="jogo__forca" id="caixa-forca" data-nivel="0">
+                <img id="forca" src="../img/forca-0.svg" alt="Forca vazia, nenhum erro ainda">
+                <p id="aviso-imagem" class="forca__aviso" role="alert" hidden></p>
+                <div class="vidas" id="vidas" aria-hidden="true">
+                    <span class="vida"></span><span class="vida"></span><span class="vida"></span>
+                    <span class="vida"></span><span class="vida"></span><span class="vida"></span>
+                </div>
+                <p class="jogo__erros"><span id="erros-rotulo">Vidas</span>: <strong id="erros">6</strong></p>
+            </div>
+
+            <div class="jogo__info">
+                <div class="info__topo">
+                    <span id="categoria-chip" class="chip-categoria">—</span>
+                    <span id="combo-chip" class="chip-combo" hidden></span>
+                </div>
+                <p class="jogo__dica"><span class="dica__icone" aria-hidden="true">💡</span><span id="dica">—</span></p>
+                <div id="palavra" class="palavra" role="group" aria-label="Palavra secreta"></div>
+                <div class="chute">
+                    <label for="chute" class="chute__rotulo">Chutar uma letra ou a palavra inteira</label>
+                    <div class="chute__campo">
+                        <input id="chute" class="chute__input" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send" placeholder="Digite aqui">
+                        <button id="btn-chutar" class="botao botao--principal" type="button">Chutar</button>
+                    </div>
+                    <p id="chute-nota" class="chute__nota">Errar a palavra inteira custa 1 vida.</p>
+                    <button id="btn-dica" class="botao botao--sec botao--bloco" type="button">💡 Revelar uma letra <small>(−1 vida)</small></button>
+                    <button id="btn-pular" class="botao botao--sec botao--bloco" type="button" hidden>Pular palavra <span id="pular-restantes">1 pulo</span></button>
+                </div>
+                <div class="erradas">
+                    <span class="erradas__titulo">Erros:</span>
+                    <div id="letras-erradas" class="erradas__lista"></div>
+                </div>
+                <p id="mensagem" class="jogo__mensagem" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="teclado" class="teclado" aria-label="Teclado de letras"></section>
+        <div class="acoes">
+            <button id="reiniciar" class="botao botao--sec botao--bloco" type="button">↻ Reiniciar partida</button>
+        </div>
+        <footer class="rodape">
+            <p>Você também pode digitar no teclado do computador. Acentos contam: A também revela Á, Ã e Â.</p>
+            <button id="btn-zerar" class="btn-texto" type="button">Zerar recorde</button>
+        </footer>
+    </main>
+
+    <dialog id="modal-inicio" class="modal" aria-labelledby="inicio-titulo">
+        <div class="modal__conteudo">
+            <p id="inicio-emoji" class="modal__emoji" aria-hidden="true">🎯</p>
+            <h2 id="inicio-titulo" class="modal__titulo">Clássico</h2>
+            <p id="inicio-texto" class="modal__texto"></p>
+            <label class="tema-escolha" for="categoria">
+                <span>Escolha o tema da partida</span>
+                <select id="categoria" required>
+                    <option value="">Selecione um tema</option>
+                    <option value="todas">Todos os temas</option>
+                </select>
+            </label>
+            <ul id="inicio-regras" class="modal__regras"></ul>
+            <div class="modal__acoes">
+                <button id="inicio-comecar" class="botao botao--principal" type="button">Começar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal-fim" class="modal" aria-labelledby="modal-titulo">
+        <div class="modal__conteudo">
+            <p id="modal-emoji" class="modal__emoji" aria-hidden="true">🎉</p>
+            <h2 id="modal-titulo" class="modal__titulo">Fim de jogo</h2>
+            <p id="modal-texto" class="modal__texto"></p>
+            <p id="modal-palavra" class="modal__palavra"></p>
+            <ul class="modal__stats">
+                <li><strong id="modal-v1">0</strong><span id="modal-r1">Palavras</span></li>
+                <li><strong id="modal-v2">0</strong><span id="modal-r2">Combo</span></li>
+                <li><strong id="modal-v3">0s</strong><span id="modal-r3">Tempo</span></li>
+            </ul>
+            <div class="modal__acoes">
+                <button id="modal-jogar" class="botao botao--principal" type="button">Jogar novamente</button>
+                <button id="modal-fechar" class="botao botao--sec" type="button">Ver tabuleiro</button>
+            </div>
+        </div>
+    </dialog>
+    <script src="../js/modos_diferente.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+/* =====================================================
+   JOGO DA FORCA - modos-jogo.css
+   Estilos extras dos modos (Clássico, Duelo, Contra o Tempo).
+   Carregue DEPOIS do style.css.
+   ===================================================== */
+
+/* ---------- Tema e ranking do Clássico ---------- */
+.pagina-jogo[data-modo="classico"] {
+    --destaque: #38bdf8;
+    --destaque-2: #818cf8;
+}
+
+.pagina-jogo[data-modo="tempo"] {
+    --destaque: #fbbf24;
+    --destaque-2: #fb7185;
+}
+
+.pagina-jogo .tema-escolha {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 18px;
+    color: var(--suave);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.pagina-jogo .tema-escolha select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.95rem;
+    color-scheme: dark;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.pagina-jogo .ranking {
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: linear-gradient(145deg, rgba(255,255,255,.055), var(--vidro-2));
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+.pagina-jogo .ranking__cabecalho {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pagina-jogo .ranking__cabecalho h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.pagina-jogo .ranking__cabecalho span,
+.pagina-jogo .ranking__vazio {
+    color: var(--suave);
+    font-size: 0.8rem;
+}
+
+.pagina-jogo .ranking__vazio {
+    margin: 12px 0 0;
+}
+
+.pagina-jogo .ranking__lista {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-jogo .ranking__item {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.pagina-jogo .ranking__posicao {
+    color: var(--destaque);
+    font-weight: 800;
+}
+
+.pagina-jogo .ranking__detalhes {
+    overflow: hidden;
+    color: var(--suave);
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pagina-jogo .ranking__resultado {
+    color: var(--texto);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ---------- Cronômetro (HUD) ---------- */
+.pagina-jogo .hud {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    background: linear-gradient(145deg, rgba(255,255,255,.055), var(--vidro-2));
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pagina-jogo .hud__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.pagina-jogo .hud__modo {
+    font-size: 0.95rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pagina-jogo .hud__rotulo {
+    flex: 1;
+    color: var(--suave);
+    font-size: 0.78rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.pagina-jogo .hud__tempo {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pagina-jogo .hud__tempo strong {
+    min-width: 2ch;
+    text-align: right;
+    color: var(--destaque);
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pagina-jogo .hud__tempo small {
+    color: var(--suave);
+    font-weight: 700;
+}
+
+.pagina-jogo .hud__barra {
+    height: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+}
+
+.pagina-jogo .hud__preenchimento {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+    border-radius: inherit;
+    transition: width 0.12s linear;
+}
+
+/* Últimos segundos */
+.pagina-jogo .hud.perigo {
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.18);
+}
+
+.pagina-jogo .hud.perigo .hud__tempo strong {
+    color: var(--erro);
+    animation: pulsar 0.5s ease infinite alternate;
+}
+
+.pagina-jogo .hud.perigo .hud__preenchimento {
+    background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+/* Bônus de tempo (Contra o Tempo) */
+.pagina-jogo .hud.bonus {
+    border-color: rgba(34, 197, 94, 0.7);
+    animation: bonus 0.6s ease;
+}
+
+/* Duelo: cor do jogador da vez */
+.pagina-jogo .hud[data-jogador="1"] {
+    border-color: rgba(56, 189, 248, 0.55);
+}
+
+.pagina-jogo .hud[data-jogador="2"] {
+    border-color: rgba(244, 114, 182, 0.55);
+}
+
+.pagina-jogo .hud[data-jogador="2"] .hud__preenchimento {
+    background: linear-gradient(90deg, #f472b6, #c084fc);
+}
+
+.pagina-jogo .hud[data-jogador="2"] .hud__tempo strong {
+    color: #f472b6;
+}
+
+.pagina-jogo .hud.perigo[data-jogador] {
+    border-color: rgba(239, 68, 68, 0.7);
+}
+
+.pagina-jogo .hud.perigo[data-jogador] .hud__tempo strong {
+    color: var(--erro);
+}
+
+/* ---------- Placar do duelo ---------- */
+.pagina-jogo[data-modo="duelo"] .placar__item:nth-child(1) .placar__valor {
+    color: var(--destaque);
+}
+
+.pagina-jogo[data-modo="duelo"] .placar__item:nth-child(2) .placar__valor {
+    color: #f472b6;
+}
+
+.pagina-jogo .placar__item {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pagina-jogo .placar__item--ativo {
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+.pagina-jogo[data-modo="duelo"] .placar__item--ativo:nth-child(2) {
+    border-color: #f472b6;
+    box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.25);
+}
+
+/* ---------- Chip de combo ---------- */
+.pagina-jogo .info__topo {
+    justify-content: center;
+}
+
+.pagina-jogo .chip-combo {
+    padding: 7px 14px;
+    color: #451a03;
+    font-size: 0.9rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fcd34d, #f59e0b);
+    border-radius: 999px;
+    animation: pop 0.3s ease;
+}
+
+/* ---------- Botões empilhados e botão-link ---------- */
+.pagina-jogo .chute .botao--bloco + .botao--bloco {
+    margin-top: 10px;
+}
+
+.pagina-jogo .botao--link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* ---------- Janela de início: lista de regras ---------- */
+.pagina-jogo .modal__regras {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    color: var(--suave);
+    font-size: 0.92rem;
+    text-align: left;
+    list-style: none;
+}
+
+.pagina-jogo .modal__regras li {
+    display: flex;
+    gap: 10px;
+}
+
+.pagina-jogo .modal__regras li::before {
+    content: "✓";
+    flex: none;
+    color: var(--destaque);
+    font-weight: 800;
+}
+
+/* ---------- Resumo final do Duelo ---------- */
+.pagina-jogo[data-modo="duelo"] #modal-fim {
+    width: min(760px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.pagina-jogo[data-modo="duelo"] #modal-fim .modal__conteudo {
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.duelo-historico {
+    margin: 0 0 20px;
+    text-align: left;
+}
+
+.duelo-historico__titulo {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.duelo-historico__jogadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.duelo-historico__jogador {
+    min-width: 0;
+    padding: 12px;
+    background: var(--vidro-2);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+}
+
+.duelo-historico__jogador-titulo {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.duelo-historico__resumo,
+.duelo-historico__categoria,
+.duelo-historico__tentativas,
+.duelo-historico__erros,
+.duelo-historico__acerto {
+    margin: 6px 0 0;
+    color: var(--suave);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.duelo-historico__lista {
+    display: grid;
+    gap: 8px;
+    max-height: 34vh;
+    overflow-y: auto;
+    margin: 10px 0 0;
+    padding: 0 4px 0 0;
+    list-style: none;
+}
+
+.duelo-historico__item {
+    padding: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.duelo-historico__item--acertou {
+    border-left: 3px solid #22c55e;
+}
+
+.duelo-historico__item--perdeu,
+.duelo-historico__item--tempo {
+    border-left: 3px solid var(--erro);
+}
+
+.duelo-historico__item--pulada {
+    border-left: 3px solid #f59e0b;
+}
+
+.duelo-historico__palavra {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.duelo-historico__palavra span {
+    color: var(--suave);
+    font-size: 0.72rem;
+}
+
+.duelo-historico__acerto {
+    color: #86efac;
+}
+
+.duelo-historico__vazio {
+    color: var(--suave);
+    font-size: 0.8rem;
+}
+
+/* ---------- Animações extras ---------- */
+@keyframes pulsar {
+    from { transform: scale(1); }
+    to   { transform: scale(1.12); }
+}
+
+@keyframes bonus {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 560px) {
+    .duelo-historico__jogadores {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-jogo[data-modo="duelo"] #modal-fim .modal__conteudo {
+        padding: 20px 14px;
+    }
+
+    .pagina-jogo .ranking {
+        padding: 14px;
+    }
+
+    .pagina-jogo .ranking__item {
+        grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .pagina-jogo .ranking__resultado {
+        grid-column: 2;
+    }
+
+    .pagina-jogo .hud {
+        padding: 12px 14px;
+    }
+
+    .pagina-jogo .hud__rotulo {
+        font-size: 0.66rem;
+        letter-spacing: 0.04em;
+    }
+}

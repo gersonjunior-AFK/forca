@@ -34,17 +34,24 @@ Desenvolver um jogo da forca funcional e intuitivo, utilizando tecnologias de de
 forca/
 ├── index.html
 ├── html/
-│   ├── inicio.html
+│   ├── jogo-classico.html
+│   ├── jogo-contra-o-tempo.html
+│   ├── jogo-duelo.html
 │   ├── jogo.html
 │   ├── biblioteca.html
-│   └── fim.html
+│   └── modos.html
 ├── css/
+│   ├── biblioteca.css
 │   ├── css_homepage.css
-│   ├── style.css
-│   └── biblioteca.css
+│   ├── modos.css
+│   ├── modos_diferente.css
+│   └── style.css
 ├── js/
-│   ├── script.js
-│   └── biblioteca.js
+│   ├── biblioteca.js
+│   ├── js_homepage.js
+│   ├── modos.js
+│   ├── modos_diferente.js
+│   └── script.js
 ├── img/
 └── README.md
 ```

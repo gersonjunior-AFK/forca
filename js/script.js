@@ -36,7 +36,11 @@ const CATEGORIAS = {
         ["MAMÃO", "Alaranjado, comum no café da manhã"],
         ["ABACATE", "Cremoso, é a base do guacamole"],
         ["LARANJA", "Cítrica, dela se faz um suco famoso"],
-        ["ACEROLA", "Pequena, vermelha e rica em vitamina C"]
+        ["ACEROLA", "Pequena, vermelha e rica em vitamina C"],
+        ["PITAYA", "Fruta de casca rosa e polpa cheia de sementes"],
+        ["KIWI", "Fruta pequena de casca marrom e polpa verde"],
+        ["PERA", "Fruta doce que costuma ser mais larga na base"],
+        ["UVA", "Fruta que cresce em cachos"]
     ]},
     "Animais": { emoji: "🐾", palavras: [
         ["ELEFANTE", "O maior animal terrestre do mundo"],
@@ -48,7 +52,11 @@ const CATEGORIAS = {
         ["CAMALEÃO", "Muda de cor para se camuflar"],
         ["MORCEGO", "O único mamífero que voa de verdade"],
         ["ONÇA-PINTADA", "Maior felino das Américas"],
-        ["BORBOLETA", "Antes de ter asas, foi uma lagarta"]
+        ["BORBOLETA", "Antes de ter asas, foi uma lagarta"],
+        ["LEÃO", "Felino conhecido como rei da selva"],
+        ["TIGRE", "Grande felino com listras pelo corpo"],
+        ["PINGUIM", "Ave que não voa e vive em regiões frias"],
+        ["CAPIVARA", "Maior roedor do mundo, comum perto de rios"]
     ]},
     "Países": { emoji: "🌍", palavras: [
         ["BRASIL", "Maior país da América do Sul"],
@@ -60,7 +68,11 @@ const CATEGORIAS = {
         ["EGITO", "Lar das pirâmides e do rio Nilo"],
         ["AUSTRÁLIA", "País-continente dos cangurus"],
         ["ESPANHA", "País da paella e do flamenco"],
-        ["ÁFRICA DO SUL", "País na ponta mais ao sul do continente africano"]
+        ["ÁFRICA DO SUL", "País na ponta mais ao sul do continente africano"],
+        ["CHILE", "País comprido na costa oeste da América do Sul"],
+        ["COLÔMBIA", "País sul-americano famoso pelo café"],
+        ["FRANÇA", "País europeu cuja capital é Paris"],
+        ["ITÁLIA", "País europeu com formato de bota"]
     ]},
     "Tecnologia": { emoji: "💻", palavras: [
         ["COMPUTADOR", "Máquina que processa informações"],
@@ -72,7 +84,11 @@ const CATEGORIAS = {
         ["SERVIDOR", "Computador que responde aos pedidos de outros pela rede"],
         ["APLICATIVO", "Programa instalado no celular"],
         ["BANCO DE DADOS", "Local organizado para guardar informações"],
-        ["INTERNET", "Rede mundial de computadores"]
+        ["INTERNET", "Rede mundial de computadores"],
+        ["SMARTPHONE", "Celular com acesso à internet e aplicativos"],
+        ["ROBÔ", "Máquina que pode executar tarefas automaticamente"],
+        ["SENHA", "Código secreto usado para proteger uma conta"],
+        ["SATÉLITE", "Equipamento que orbita a Terra e pode transmitir sinais"]
     ]},
     "Esportes": { emoji: "⚽", palavras: [
         ["FUTEBOL", "O esporte mais popular do Brasil"],
@@ -84,7 +100,11 @@ const CATEGORIAS = {
         ["CICLISMO", "Esporte praticado sobre duas rodas"],
         ["XADREZ", "Jogo de estratégia com rei, rainha e peões"],
         ["JUDÔ", "Arte marcial de origem japonesa"],
-        ["ESCALADA", "Subir paredes e montanhas com cordas"]
+        ["ESCALADA", "Subir paredes e montanhas com cordas"],
+        ["TÊNIS", "Esporte de raquete jogado em uma quadra"],
+        ["SURFE", "Esporte praticado deslizando sobre as ondas"],
+        ["BOXE", "Luta esportiva disputada em um ringue"],
+        ["HANDEBOL", "Esporte coletivo em que se arremessa a bola com as mãos"]
     ]},
     "Comidas": { emoji: "🍕", palavras: [
         ["FEIJOADA", "Prato com feijão preto e carnes variadas"],
@@ -96,7 +116,11 @@ const CATEGORIAS = {
         ["ACARAJÉ", "Bolinho baiano frito no azeite de dendê"],
         ["CHURRASCO", "Carne assada na brasa"],
         ["LASANHA", "Massa em camadas com molho e queijo"],
-        ["AÇAÍ", "Fruta roxa servida gelada em tigela"]
+        ["AÇAÍ", "Fruta roxa servida gelada em tigela"],
+        ["MOQUECA", "Ensopado de peixe ou frutos do mar muito popular na Bahia"],
+        ["PAMONHA", "Comida feita de milho, envolvida na própria palha"],
+        ["HAMBÚRGUER", "Sanduíche com um disco de carne no meio"],
+        ["CUSCUZ", "Prato de milho muito consumido no Nordeste brasileiro"]
     ]},
     "Natureza": { emoji: "🌳", palavras: [
         ["MONTANHA", "Grande elevação natural do terreno"],
@@ -108,7 +132,11 @@ const CATEGORIAS = {
         ["ARCO-ÍRIS", "Surge quando o sol aparece depois da chuva"],
         ["TROVÃO", "Barulho forte que vem depois do raio"],
         ["PANTANAL", "Maior planície alagável do planeta"],
-        ["AMAZÔNIA", "A maior floresta tropical do mundo"]
+        ["AMAZÔNIA", "A maior floresta tropical do mundo"],
+        ["GELEIRA", "Grande massa de gelo que se move lentamente"],
+        ["ILHA", "Porção de terra cercada de água por todos os lados"],
+        ["RECIFE", "Formação marinha que abriga muitos seres vivos"],
+        ["CAVERNA", "Cavidade natural que se forma em rochas"]
     ]},
     "Profissões": { emoji: "👷", palavras: [
         ["MÉDICO", "Cuida da saúde dos pacientes"],
@@ -120,7 +148,11 @@ const CATEGORIAS = {
         ["ADVOGADO", "Defende pessoas na Justiça"],
         ["ELETRICISTA", "Cuida da instalação elétrica"],
         ["ASTRONAUTA", "Viaja para o espaço"],
-        ["PADEIRO", "Acorda cedo para assar o pão"]
+        ["PADEIRO", "Acorda cedo para assar o pão"],
+        ["ENFERMEIRO", "Cuida de pacientes junto à equipe de saúde"],
+        ["DENTISTA", "Profissional que cuida dos dentes"],
+        ["COZINHEIRO", "Prepara refeições em casas ou restaurantes"],
+        ["VETERINÁRIO", "Profissional que cuida da saúde dos animais"]
     ]},
     "Objetos": { emoji: "🔑", palavras: [
         ["GUARDA-CHUVA", "Protege você da chuva"],
@@ -132,7 +164,39 @@ const CATEGORIAS = {
         ["ESPELHO", "Mostra o seu reflexo"],
         ["CADEADO", "Tranca com chave ou senha"],
         ["MOCHILA", "Carregada nas costas com o material da escola"],
-        ["VENTILADOR", "Refresca o ambiente nos dias quentes"]
+        ["VENTILADOR", "Refresca o ambiente nos dias quentes"],
+        ["BICICLETA", "Veículo de duas rodas movido pelos pedais"],
+        ["FONE DE OUVIDO", "Acessório para ouvir áudio sem incomodar outras pessoas"],
+        ["TESOURA", "Objeto com duas lâminas usado para cortar"],
+        ["CONTROLE REMOTO", "Aparelho usado para comandar a televisão à distância"]
+    ]},
+    "Filmes": { emoji: "🎬", palavras: [
+        ["TITANIC", "Filme sobre um navio famoso que naufragou"],
+        ["AVATAR", "Filme de ficção científica ambientado em Pandora"],
+        ["MATRIX", "Filme em que Neo descobre que vive em uma realidade simulada"],
+        ["COCO", "Animação da Pixar sobre música e família no México"],
+        ["UP", "Animação em que uma casa viaja presa a balões"],
+        ["GLADIADOR", "Filme épico estrelado por um guerreiro romano"],
+        ["JURASSIC PARK", "Filme em que dinossauros são recriados em um parque"],
+        ["O REI LEÃO", "Animação sobre Simba e o ciclo da vida"],
+        ["PROCURANDO NEMO", "Animação sobre um peixe-palhaço que procura o filho"],
+        ["DIVERTIDA MENTE", "Animação que personifica emoções dentro da mente"],
+        ["KARATE KID", "Filme em que um jovem aprende artes marciais com um mestre"],
+        ["DE VOLTA PARA O FUTURO", "Filme de viagem no tempo com um carro chamado DeLorean"]
+    ]},
+    "Séries": { emoji: "📺", palavras: [
+        ["FRIENDS", "Comédia sobre seis amigos que vivem em Nova York"],
+        ["CHAVES", "Série de comédia ambientada em uma vila"],
+        ["STRANGER THINGS", "Série com um grupo de amigos e um mundo invertido"],
+        ["BREAKING BAD", "Série sobre um professor de química que entra para o crime"],
+        ["GAME OF THRONES", "Série de fantasia com disputas pelo Trono de Ferro"],
+        ["THE OFFICE", "Comédia filmada como um falso documentário em um escritório"],
+        ["LA CASA DE PAPEL", "Série espanhola sobre um grande assalto à Casa da Moeda"],
+        ["ROUND 6", "Série sul-coreana sobre jogos com um prêmio milionário"],
+        ["WANDINHA", "Série sobre a filha da Família Addams em uma escola especial"],
+        ["COBRA KAI", "Série que continua a rivalidade de Karate Kid"],
+        ["DARK", "Série alemã de mistério envolvendo viagens no tempo"],
+        ["THE LAST OF US", "Série sobre sobreviventes em um mundo devastado por uma infecção"]
     ]}
 };
 

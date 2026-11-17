@@ -1,28 +1,306 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#11142d">
-	<title>Como Jogar | Jogo da Forca</title>
-	<link rel="stylesheet" href="../css/biblioteca.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D1D">
+    <meta name="description" content="Aprenda a jogar Forca Arena e conheça seus modos de jogo.">
+
+    <title>Como Jogar | Forca Arena</title>
+
+    <link rel="stylesheet" href="../css/biblioteca.css">
+    <script src="../js/biblioteca.js" defer></script>
 </head>
+
 <body>
-	<main class="instrucoes">
-		<a class="voltar" href="inicio.html">&larr; Início</a>
-		<p class="eyebrow">Regras do jogo</p>
-		<h1>Como jogar <span>Forca</span></h1>
-		<p class="introducao">Descubra a palavra secreta antes de completar o desenho da forca.</p>
 
-		<ol class="passos">
-			<li><strong>Escolha uma categoria</strong><span>Use o seletor para escolher um tema ou jogar com todas as palavras.</span></li>
-			<li><strong>Chute uma letra</strong><span>Digite uma letra ou use o teclado na tela. Letras acentuadas também são aceitas.</span></li>
-			<li><strong>Acompanhe seus erros</strong><span>Cada erro custa uma vida. Você tem seis tentativas; revelar uma letra também custa uma vida.</span></li>
-			<li><strong>Descubra a palavra</strong><span>Acerte todas as letras antes de ficar sem vidas para vencer a rodada.</span></li>
-		</ol>
+    <main class="guia">
 
-		<a class="comecar" href="jogo.html">Começar a jogar <span aria-hidden="true">&rarr;</span></a>
-	</main>
-	<script src="../js/biblioteca.js" defer></script>
+        <!-- CABEÇALHO -->
+        <header class="topo">
+            <a href="../index.html" class="marca">
+                <span class="marca__icone">🎮</span>
+                <span>FORCA <strong>ARENA</strong></span>
+            </a>
+
+            <a href="../index.html" class="btn-voltar">
+                ← Início
+            </a>
+        </header>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="hero">
+
+            <span class="etiqueta">
+                <span class="ponto"></span>
+                GUIA DO JOGADOR
+            </span>
+
+            <h1>
+                Como <span>jogar?</span>
+            </h1>
+
+            <p>
+                Prepare-se para o desafio! Aprenda as regras,
+                escolha sua estratégia e mostre quem domina as palavras.
+            </p>
+
+            <div class="hero__indicadores">
+                <div>
+                    <strong>06</strong>
+                    <span>Vidas iniciais</span>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <span>Desafios</span>
+                </div>
+
+                <div>
+                    <strong>04</strong>
+                    <span>Modos planejados</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TUTORIAL INTERATIVO -->
+        <section class="tutorial">
+
+            <div class="secao-titulo">
+                <div>
+                    <span class="subtitulo">APRENDA A JOGAR</span>
+                    <h2>Domine as regras</h2>
+                </div>
+
+                <span class="contador" id="contador">
+                    01 / 05
+                </span>
+            </div>
+
+            <div class="progresso">
+                <div class="progresso__preenchimento" id="progresso"></div>
+            </div>
+
+            <div class="tutorial__painel">
+
+                <div class="tutorial__visual" id="visual">
+                    <span id="visual-icone">🔎</span>
+                </div>
+
+                <div class="tutorial__texto">
+
+                    <span class="tutorial__numero" id="numero">
+                        ETAPA 01
+                    </span>
+
+                    <h3 id="titulo">
+                        Descubra a palavra
+                    </h3>
+
+                    <p id="descricao">
+                        Uma palavra secreta será escolhida automaticamente.
+                        Observe a categoria e a dica para descobrir qual é.
+                    </p>
+
+                    <div class="exemplo-palavra" id="exemplo">
+                        <span>_</span>
+                        <span>A</span>
+                        <span>_</span>
+                        <span>A</span>
+                        <span>_</span>
+                        <span>_</span>
+                        <span>A</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tutorial__controles">
+
+                <button type="button" class="btn-secundario" id="anterior" disabled>
+                    ← Anterior
+                </button>
+
+                <div class="bolinhas" id="bolinhas">
+                    <button class="bolinha ativa" aria-label="Etapa 1"></button>
+                    <button class="bolinha" aria-label="Etapa 2"></button>
+                    <button class="bolinha" aria-label="Etapa 3"></button>
+                    <button class="bolinha" aria-label="Etapa 4"></button>
+                    <button class="bolinha" aria-label="Etapa 5"></button>
+                </div>
+
+                <button type="button" class="btn-principal" id="proximo">
+                    Próxima →
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MODO ESPECIAL -->
+        <section class="especial">
+
+            <div class="especial__conteudo">
+
+                <span class="etiqueta etiqueta--roxa">
+                    🔥 MODO ESPECIAL
+                </span>
+
+                <h2>
+                    DESMEMBRE<br>
+                    <span>O CAIO!</span>
+                </h2>
+
+                <p>
+                    Aqui a brincadeira fica séria... ou quase isso!
+                    Acerte as palavras, evite os erros e acompanhe
+                    as mudanças do personagem do Caio durante a partida.
+                </p>
+
+                <div class="especial__tags">
+                    <span>🎯 Desafio</span>
+                    <span>😂 Diversão</span>
+                    <span>🎮 Modo especial</span>
+                </div>
+
+                <a href="modos.html" class="btn-especial">
+                    Conhecer os modos →
+                </a>
+
+            </div>
+
+            <div class="especial__personagem">
+                <img
+                    class="imagem-forca"
+                    src="../img/forca-final.svg"
+                    alt="Forca na etapa final do jogo"
+                    width="230"
+                    height="230"
+                >
+            </div>
+
+        </section>
+
+        <!-- PRÉVIA DOS MODOS -->
+        <section class="modos">
+
+            <div class="secao-titulo">
+                <div>
+                    <span class="subtitulo">ESCOLHA SEU DESAFIO</span>
+                    <h2>Conheça os modos</h2>
+                </div>
+            </div>
+
+            <div class="modos__grade">
+
+                <article class="modo-card modo-card--classico">
+                    <div class="modo-card__icone">🎯</div>
+
+                    <span class="modo-card__tag">COMPETITIVO</span>
+
+                    <h3>Modo Clássico</h3>
+
+                    <p>
+                        Jogue sozinho, acumule pontos, faça combos
+                        e supere seus próprios recordes.
+                    </p>
+
+                    <span class="modo-card__status">Pontuação e recordes</span>
+                </article>
+
+                <article class="modo-card modo-card--duelo">
+                    <div class="modo-card__icone">⚔️</div>
+
+                    <span class="modo-card__tag">2 JOGADORES</span>
+
+                    <h3>Modo Duelo</h3>
+
+                    <p>
+                        Enfrente um amigo em uma disputa contra o
+                        relógio. Quem descobrir mais palavras vence!
+                    </p>
+
+                    <span class="modo-card__status">Competição 1 VS 1</span>
+                </article>
+
+                <article class="modo-card modo-card--tempo">
+                    <div class="modo-card__icone">⏱️</div>
+
+                    <span class="modo-card__tag">VELOCIDADE</span>
+
+                    <h3>Contra o Tempo</h3>
+
+                    <p>
+                        Resolva o máximo de palavras possível
+                        antes que o cronômetro chegue a zero.
+                    </p>
+
+                    <span class="modo-card__status">Desafio de velocidade</span>
+                </article>
+
+                <article class="modo-card modo-card--especial">
+                    <div class="modo-card__icone">😂</div>
+
+                    <span class="modo-card__tag">MODO ESPECIAL</span>
+
+                    <h3>Desmembre o Caio</h3>
+
+                    <p>
+                        Uma experiência personalizada com o
+                        personagem e as imagens especiais do jogo.
+                    </p>
+
+                    <span class="modo-card__status">Diversão garantida</span>
+                </article>
+
+            </div>
+
+            <a href="./modos.html" class="btn-ver-modos">
+                Escolher meu modo de jogo →
+            </a>
+
+        </section>
+
+        <!-- DICA FINAL -->
+        <section class="dica-final">
+
+            <div class="dica-final__icone">💡</div>
+
+            <div>
+                <span class="subtitulo">DICA DE CAMPEÃO</span>
+
+                <h3>Pense antes de chutar!</h3>
+
+                <p>
+                    Observe a categoria, use a dica com inteligência
+                    e não desperdice suas vidas. Cada tentativa conta!
+                </p>
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="rodape">
+
+            <a href="../index.html" class="btn-secundario">
+                ← Voltar ao início
+            </a>
+
+            <a href="./modos.html" class="btn-principal">
+                Escolher modo →
+            </a>
+
+            <p>
+                FORCA ARENA · TESTE SEU CONHECIMENTO
+            </p>
+
+        </footer>
+
+    </main>
+
 </body>
 </html>

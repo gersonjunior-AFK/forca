@@ -6,9 +6,10 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --text: #f7f7ff;
-  --muted: #c4c6df;
-  --accent: #c5b7ff;
-  --glass-border: rgba(255, 255, 255, 0.2);
+  --muted: #b6c1d9;
+  --accent: #a895ff;
+  --accent-cyan: #62caff;
+  --glass-border: rgba(198, 208, 255, 0.18);
 }
 
 * {
@@ -25,10 +26,11 @@ body {
   color: var(--text);
   background:
     url("../img/forca-bg.svg") repeat,
-    radial-gradient(ellipse at 18% 18%, rgba(84, 99, 255, 0.34), transparent 38%),
-    radial-gradient(ellipse at 85% 82%, rgba(177, 82, 255, 0.3), transparent 42%),
-    linear-gradient(135deg, #10152f 0%, #202051 48%, #391f62 100%);
-  background-size: 320px 320px, auto, auto, auto;
+    radial-gradient(ellipse at 14% 12%, rgba(56, 189, 248, 0.24), transparent 38%),
+    radial-gradient(ellipse at 88% 84%, rgba(129, 92, 255, 0.25), transparent 42%),
+    linear-gradient(135deg, #070b18 0%, #10172f 52%, #1a1638 100%);
+  background-size: 420px 420px, auto, auto, auto;
+  background-blend-mode: soft-light, screen, screen, normal;
   padding: 32px 20px;
 }
 
@@ -60,13 +62,17 @@ body::after {
 
 /* Cartão central e conteúdo da homepage — Feito por José Victor */
 .home {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 660px);
   margin: auto;
   padding: clamp(32px, 7vw, 64px) clamp(22px, 7vw, 68px);
   border: 1px solid var(--glass-border);
   border-radius: 28px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
-  box-shadow: 0 28px 80px rgba(5, 6, 27, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(98, 202, 255, 0.12), transparent 55%),
+    linear-gradient(145deg, rgba(24, 34, 69, 0.9), rgba(15, 20, 47, 0.84));
+  box-shadow: 0 32px 90px rgba(5, 6, 27, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(18px);
   text-align: center;
   animation: card-enter 750ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
@@ -161,8 +167,11 @@ h1 {
 }
 
 h1 span {
-  color: var(--accent);
-  text-shadow: 0 0 34px rgba(197, 183, 255, 0.25);
+  color: transparent;
+  background: linear-gradient(105deg, var(--accent-cyan), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(98, 202, 255, 0.18));
 }
 
 .subtitle {
@@ -224,8 +233,8 @@ button:focus-visible,
   border: 1px solid transparent;
   border-radius: 14px;
   color: #21183d;
-  background: linear-gradient(115deg, #e0d9ff, #bba8ff);
-  box-shadow: 0 10px 24px rgba(155, 128, 255, 0.3);
+  background: linear-gradient(115deg, #71d5ff, #a895ff);
+  box-shadow: 0 10px 26px rgba(115, 137, 255, 0.28);
   font: inherit;
   font-size: 0.96rem;
   font-weight: 700;
@@ -234,7 +243,7 @@ button:focus-visible,
 }
 
 .primary-button:hover {
-  box-shadow: 0 14px 30px rgba(155, 128, 255, 0.46);
+  box-shadow: 0 15px 34px rgba(115, 137, 255, 0.42);
 }
 
 .secondary-button {
@@ -255,8 +264,8 @@ button:focus-visible,
 }
 
 .secondary-button:hover {
-  border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(98, 202, 255, 0.55);
+  background: rgba(98, 202, 255, 0.12);
 }
 
 .hint {

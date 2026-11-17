@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D1D">
+
+    <meta name="description"
+        content="Escolha seu modo de jogo no Forca Arena.">
+
+    <title>Escolha seu modo | Forca Arena</title>
+
+    <link rel="stylesheet" href="../css/modos.css">
+    <script src="../js/modos.js" defer></script>
+</head>
+
+<body>
+
+    <main class="selecao">
+
+        <!-- CABEÇALHO -->
+        <header class="topo">
+
+            <a href="../index.html" class="marca">
+                <span class="marca__icone">🎮</span>
+                <span>FORCA <strong>ARENA</strong></span>
+            </a>
+
+            <a href="../index.html" class="btn-voltar">
+                ← Início
+            </a>
+
+        </header>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="hero">
+
+            <span class="etiqueta">
+                <span class="ponto"></span>
+                CENTRAL DE JOGOS
+            </span>
+
+            <h1>
+                Escolha seu <span>modo!</span>
+            </h1>
+
+            <p>
+                Cada modo tem um desafio diferente.
+                Escolha sua estratégia e prepare-se para jogar!
+            </p>
+
+        </section>
+
+        <!-- MODOS -->
+        <section class="modos">
+
+            <div class="modos__titulo">
+                <div>
+                    <span class="subtitulo">SELECIONE SEU DESAFIO</span>
+                    <h2>Modos disponíveis</h2>
+                </div>
+
+                <span class="quantidade">03 MODOS</span>
+            </div>
+
+            <div class="modos__grade">
+
+                <!-- CLÁSSICO -->
+                <article class="modo-card modo-card--classico"
+                    data-modo="classico">
+
+                    <div class="modo-card__topo">
+
+                        <div class="modo-icone">
+                            🎯
+                        </div>
+
+                        <span class="modo-status">
+                            INDIVIDUAL
+                        </span>
+
+                    </div>
+
+                    <span class="modo-categoria">
+                        MODO 01
+                    </span>
+
+                    <h3>Clássico</h3>
+
+                    <p class="modo-descricao">
+                        Escolha um tema, descubra palavras em rodadas
+                        de 30 segundos e tente entrar no Top 10.
+                    </p>
+
+                    <div class="modo-dados">
+
+                        <div>
+                            <span>Tempo por palavra</span>
+                            <strong>30 segundos</strong>
+                        </div>
+
+                        <div>
+                            <span>Vidas</span>
+                            <strong>❤️ 6 vidas</strong>
+                        </div>
+
+                    </div>
+
+                    <ul class="modo-regras">
+                        <li>Escolha uma categoria ou jogue com todos os temas.</li>
+                        <li>Você tem 30 segundos para cada palavra.</li>
+                        <li>Acertou? A próxima palavra aparece e o tempo reinicia.</li>
+                        <li>Erros e tempo esgotado consomem uma das 6 vidas.</li>
+                        <li>Entre no Top 10 de resultados salvo neste navegador.</li>
+                    </ul>
+
+                    <button class="btn-selecionar" type="button">
+                        Escolher Clássico →
+                    </button>
+
+                </article>
+
+
+                <!-- DUELO -->
+                <article class="modo-card modo-card--duelo"
+                    data-modo="duelo">
+
+                    <div class="modo-card__topo">
+
+                        <div class="modo-icone">
+                            ⚔️
+                        </div>
+
+                        <span class="modo-status">
+                            2 JOGADORES
+                        </span>
+
+                    </div>
+
+                    <span class="modo-categoria">
+                        MODO 02
+                    </span>
+
+                    <h3>Duelo</h3>
+
+                    <p class="modo-descricao">
+                        Chame um amigo e descubra quem tem o melhor
+                        vocabulário. Apenas um poderá sair vencedor!
+                    </p>
+
+                    <div class="modo-dados">
+
+                        <div>
+                            <span>Tempo por jogador</span>
+                            <strong>60 segundos</strong>
+                        </div>
+
+                        <div>
+                            <span>Participantes</span>
+                            <strong>2 jogadores</strong>
+                        </div>
+
+                    </div>
+
+                    <ul class="modo-regras">
+                        <li>Cada jogador tem 60 segundos.</li>
+                        <li>Os dois recebem o mesmo conjunto de palavras.</li>
+                        <li>Os temas são aleatórios.</li>
+                        <li>Cada jogador pode pular 1 palavra.</li>
+                        <li>Cada acerto vale 1 ponto.</li>
+                        <li>Vence quem fizer mais pontos.</li>
+                    </ul>
+
+                    <button class="btn-selecionar" type="button">
+                        Escolher Duelo →
+                    </button>
+
+                </article>
+
+
+                <!-- CONTRA O TEMPO -->
+                <article class="modo-card modo-card--tempo"
+                    data-modo="tempo">
+
+                    <div class="modo-card__topo">
+
+                        <div class="modo-icone">
+                            ⏱️
+                        </div>
+
+                        <span class="modo-status">
+                            VELOCIDADE
+                        </span>
+
+                    </div>
+
+                    <span class="modo-categoria">
+                        MODO 03
+                    </span>
+
+                    <h3>Contra o Tempo</h3>
+
+                    <p class="modo-descricao">
+                        O relógio não para! Acerte as palavras para
+                        ganhar mais tempo e sobreviver ao desafio.
+                    </p>
+
+                    <div class="modo-dados">
+
+                        <div>
+                            <span>Tempo inicial</span>
+                            <strong>15 segundos</strong>
+                        </div>
+
+                        <div>
+                            <span>Vidas</span>
+                            <strong>❤️ 6 vidas</strong>
+                        </div>
+
+                    </div>
+
+                    <ul class="modo-regras">
+                        <li>A partida começa com 15 segundos.</li>
+                        <li>Cada palavra correta adiciona 15 segundos.</li>
+                        <li>Erros consomem uma vida.</li>
+                        <li>O cronômetro continua contando.</li>
+                        <li>O objetivo é conseguir a maior pontuação.</li>
+                    </ul>
+
+                    <button class="btn-selecionar" type="button">
+                        Escolher Contra o Tempo →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PAINEL DE SELEÇÃO -->
+        <section class="confirmacao" id="confirmacao">
+
+            <div class="confirmacao__icone" id="icone-escolhido">
+                🎮
+            </div>
+
+            <div class="confirmacao__texto">
+
+                <span class="subtitulo">
+                    SEU PRÓXIMO DESAFIO
+                </span>
+
+                <h2 id="nome-escolhido">
+                    Nenhum modo selecionado
+                </h2>
+
+                <p id="descricao-escolhida">
+                    Escolha um dos três modos acima para continuar.
+                </p>
+
+            </div>
+
+            <button id="btn-iniciar" class="btn-iniciar" disabled>
+                Selecionar um modo primeiro
+            </button>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="rodape">
+
+            <p>
+                FORCA ARENA · QUAL MODO VOCÊ CONSEGUE DOMINAR?
+            </p>
+
+            <a href="biblioteca.html">
+                Precisa aprender a jogar? Como jogar →
+            </a>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
