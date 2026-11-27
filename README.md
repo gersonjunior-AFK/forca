@@ -91,7 +91,7 @@ Durante o desenvolvimento do projeto, serão trabalhados conceitos como:
 
 ## 📌 Status do projeto
 
-🚧 Em desenvolvimento.
+Concluído 
 
 ## 📄 Licença
 
